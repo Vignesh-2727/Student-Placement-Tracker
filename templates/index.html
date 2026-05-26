@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Placement Tracker</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            width: 60%;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #f0f0f0;
+            margin: 10px;
+            padding: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📌 Student Placement Tracker</h1>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="company"
+            placeholder="Company Name"
+            required
+        >
+
+        <input
+            type="text"
+            name="role"
+            placeholder="Role"
+            required
+        >
+
+        <input
+            type="text"
+            name="status"
+            placeholder="Applied / Interview / Selected"
+            required
+        >
+
+        <br>
+
+        <button type="submit">
+            Add Application
+        </button>
+
+    </form>
+
+    <h2>Applications</h2>
+
+    <ul>
+        {% for app in applications %}
+            <li
+                style="
+                color:
+                    {% if app[3] == 'Selected' %}
+                    green
+                    {% elif app[3] == 'Interview' %}
+                    orange
+                    {% elif app[3] == 'Rejected' %}
+                    red
+                    {% else %}
+                    blue
+                    {% endif %}
+                    ;"
+                 >
+                <strong>{{ app[1] }}</strong>
+                — {{ app[2] }}
+                — {{ app[3] }}
+            </li>
+                {% endfor %}
+    </ul>
+
+</div>
+
+</body>
+</html>
